@@ -231,7 +231,7 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-const KIDS_JOKES_HTML = `<p>For the grown-up doing the telling: clean, kind jokes for dinner, the car or bedtime. Tap for one, ask it, pause, then reveal.</p>
+const KIDS_JOKES_HTML = `<p>For the grown-up doing the telling: clean, kind jokes for dinner, the car or bedtime.</p>
 <div id="kj" class="notice" aria-live="polite" style="margin:1rem 0">
   <p id="kj-q" style="font-weight:800;font-size:1.15rem;margin:0 0 .5rem">${esc(KIDS_JOKES[0][0])}</p>
   <p id="kj-a" style="margin:0" hidden>${esc(KIDS_JOKES[0][1])}</p>
@@ -476,7 +476,7 @@ const PAGES: Record<string, () => string> = {
       KIDS_JOKES_SCRIPT,
       {
         fullTitle: "Clean jokes for kids (for the grown-up telling them) | LaughPath",
-        description: "Clean, kind jokes for kids that grown-ups can tell at dinner, in the car or at bedtime, plus how to tell them so they land. Tap for another joke.",
+        description: "Clean, kind jokes for kids that grown-ups can tell at dinner, in the car or at bedtime, plus how to tell them so they land.",
       },
     ),
   "/about": () =>
