@@ -13,12 +13,12 @@ const BRAND = `
 :root{--gl-green:#3FBF4E;--gl-green-dark:#2E9E3C;--gl-leaf:#57D463;--gl-belly:#B9EFAB;--gl-sun:#FFC93C;--gl-ink:#26332B;--gl-cream:#FFF9EC;--gl-blush:#FF9FB1}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--gl-cream);color:var(--gl-ink);line-height:1.55}
 a{color:var(--gl-green-dark)} nav{border-bottom:1px solid #e5e7eb;background:#fff;position:sticky;top:0;z-index:40}
-.nav-inner{max-width:56rem;margin:0 auto;padding:.75rem 1rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
-.nav-inner a{text-decoration:none;color:var(--gl-ink);font-size:.92rem;font-weight:600}
+.nav-inner{max-width:56rem;margin:0 auto;padding:.35rem 1rem;display:flex;align-items:center;gap:0 1.25rem;flex-wrap:wrap}
+.nav-inner a{text-decoration:none;color:var(--gl-ink);font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .nav-inner a.brand{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:.5rem}
 .nav-inner a.brand img{height:2rem}
 main{max-width:56rem;margin:0 auto;padding:2rem 1rem 4rem}
-.pill{display:inline-block;background:var(--gl-green);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;padding:.25rem .65rem;border-radius:999px;margin-bottom:.75rem}
+.pill{display:inline-block;background:var(--gl-green);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.08em;padding:.25rem .65rem;border-radius:999px;margin-bottom:.75rem}
 h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 1rem}
 h2{font-size:1.6rem;margin:0 0 .75rem}
 .lead{font-size:1.15rem;opacity:.85;max-width:40rem}
@@ -51,6 +51,8 @@ footer{max-width:56rem;margin:0 auto;padding:1.5rem 1rem;font-size:.78rem;opacit
 .msg-user{color:var(--gl-green-dark);font-weight:700}
 .msg-ai{margin-top:.5rem}
 input,select,textarea{width:100%;padding:.7rem .85rem;border-radius:.75rem;border:1px solid #d1d5db;font:inherit}
+input[type=range]{min-height:44px}
+.back-link{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 label{display:grid;gap:.35rem;font-weight:650;font-size:.9rem;margin-bottom:.75rem}
 /* Sprig stage */
 .gs-stage{position:relative;width:min(280px,70vw);margin:1rem auto;user-select:none}
@@ -510,7 +512,7 @@ const PAGES: Record<string, () => string> = {
         <li>Do not abuse APIs, scrape private data, or overload the service</li>
       </ul>
       <h3>Accounts, credits, and billing</h3>
-      <p>Optional paid features may route through portfolio billing (e.g. Stripe / RiskFreeTrial). Merchant refund policies apply when that checkout is used.</p>
+      <p>Optional paid features, if offered, may be billed through a separate checkout (for example Stripe or RiskFreeTrial). That merchant’s refund policy applies when you pay through that checkout.</p>
       <h3>Disclaimer &amp; liability</h3>
       <p>THE SERVICE IS PROVIDED “AS IS” WITHOUT WARRANTIES OF ANY KIND. Humor outputs can miss tone or context. To the maximum extent permitted by law, LaughPath and its operator are not liable for indirect or consequential damages from use of the product.</p>
       <p><a href="/privacy">Privacy</a> · <a href="/">Home</a></p>`,
@@ -518,7 +520,7 @@ const PAGES: Record<string, () => string> = {
 };
 
 function guide(title: string, html: string, extraScript = "", meta: PageMeta = {}) {
-  return shell(title, `<h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">${title}</h1><div class="card">${html}</div><p style="margin-top:1rem"><a href="/guides">← All guides</a></p>`, extraScript, meta);
+  return shell(title, `<h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">${title}</h1><div class="card">${html}</div><p style="margin-top:1rem"><a class="back-link" href="/guides">← All guides</a></p>`, extraScript, meta);
 }
 
 const ROLEPLAY_SYSTEM = `You are Sprig, the Giggle Sprout — a brand-safe humor coach for LaughPath on growinglaughs.com.
